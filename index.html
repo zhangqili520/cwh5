@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+
+  <!-- SEO Meta -->
+  <title>企业利润分红最优节税测算 - 一键测算8大合规路径</title>
+  <meta name="description" content="企业利润分红最优节税测算系统 - 一键测算8大合规分红路径，智能推荐最优节税方案，综合税率最低可至0.93%。严格依据2026年现行税法，本地计算数据安全不上传。">
+  <meta name="keywords" content="企业分红,节税测算,税务筹划,利润分红,合规节税,小微企业,税负优化">
+  <meta name="author" content="TaxPlanner">
+  <meta name="robots" content="index, follow">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="canonical" href="./index.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="企业利润分红最优节税测算 - 综合税率最低0.93%">
+  <meta property="og:description" content="一键测算8大合规分红路径，智能推荐最优节税方案。严格依据2026年现行税法，本地计算数据安全不上传。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 630'><rect width='1200' height='630' fill='%230f172a'/><text x='600' y='280' text-anchor='middle' font-size='72' fill='white'>💰 分红节税测算</text><text x='600' y='400' text-anchor='middle' font-size='36' fill='%2394a3b8'>8大合规路径 · 综合税率最低0.93%</text></svg>">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="分红节税测算系统">
+
+  <!-- 微信分享 -->
+  <meta name="wx:pageid" content="tax-planner-h5">
+  <meta itemprop="name" content="分红节税测算 - 一键测算8大合规路径">
+  <meta itemprop="description" content="企业利润分红最优节税测算系统，智能推荐最优方案，综合税率最低可至0.93%">
+  <meta itemprop="image" content="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><rect width='200' height='200' rx='32' fill='%230f172a'/><text x='100' y='130' text-anchor='middle' font-size='100'>💰</text></svg>">
+
+  <!-- PWA & 移动端 -->
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="分红节税测算">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' rx='36' fill='%230f172a'/><text x='90' y='120' text-anchor='middle' font-size='90'>💰</text></svg>">
+  <script src="tax-engine.js"></script>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <style>
+    /* ==================== CSS 变量 ==================== */
+    :root {
+      --bg: #0f172a;
+      --bg-secondary: #0c1220;
+      --card: #1e293b;
+      --card-hover: #273549;
+      --border: #334155;
+      --text: #e2e8f0;
+      --text-dim: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #3b82f6;
+      --accent-light: #60a5fa;
+      --accent-glow: rgba(59, 130, 246, 0.3);
+      --success: #22c55e;
+      --success-dark: #064e3b;
+      --success-light: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-lg: 16px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* ==================== 基础样式 ==================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==================== Header ==================== */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .header-logo {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+
+    .header-tag {
+      display: inline-flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--success), #059669);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ==================== 主容器 ==================== */
+    .main-container {
+      padding: 16px;
+      padding-bottom: calc(90px + var(--safe-bottom));
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ==================== 输入区卡片 ==================== */
+    .input-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title .icon {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    /* ==================== 数字输入 ==================== */
+    .profit-input-group {
+      margin-bottom: 20px;
+    }
+
+    .profit-input-label {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .profit-input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 0.2s;
+      overflow: hidden;
+    }
+
+    .profit-input-wrapper:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .currency-symbol {
+      padding: 0 12px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .profit-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 28px;
+      font-weight: 700;
+      padding: 14px 12px 14px 0;
+      width: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Mono', monospace;
+    }
+
+    .profit-input::placeholder {
+      color: var(--text-muted);
+      font-weight: 400;
+      font-size: 16px;
+    }
+
+    .profit-unit {
+      padding: 0 14px;
+      font-size: 14px;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    /* 快捷金额按钮 */
+    .quick-amounts {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quick-amount-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .quick-amount-btn:active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* ==================== Chip 选择器 ==================== */
+    .chip-group {
+      margin-bottom: 20px;
+    }
+
+    .chip-label {
+      font-size: 13px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chip {
+      flex: 1;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 12px 8px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+      user-select: none;
+    }
+
+    .chip:active {
+      transform: scale(0.96);
+    }
+
+    .chip.active {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: var(--accent);
+      color: var(--accent-light);
+    }
+
+    .chip-icon {
+      font-size: 18px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .chip-text {
+      font-size: 13px;
+    }
+
+    /* ==================== 滑块 ==================== */
+    .slider-group {
+      margin-bottom: 20px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .slider-label {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .slider-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-light);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Mono', monospace;
+    }
+
+    .slider-track {
+      position: relative;
+      width: 100%;
+      height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4);
+      border: 3px solid #fff;
+    }
+
+    /* ==================== 测算按钮 ==================== */
+    .calc-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+    }
+
+    .calc-btn:active {
+      transform: scale(0.97);
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+    }
+
+    .calc-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .calc-btn .lightning {
+      font-size: 20px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* ==================== 结果区 ==================== */
+    .results-section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .results-section.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 摘要卡片 */
+    .summary-card {
+      background: linear-gradient(135deg, var(--success-dark) 0%, #065f46 50%, #047857 100%);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summary-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -30%;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .summary-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .summary-badge {
+      background: rgba(255, 255, 255, 0.15);
+      color: #a7f3d0;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .summary-title {
+      font-size: 13px;
+      color: #a7f3d0;
+      margin-bottom: 4px;
+    }
+
+    .summary-best-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat-item {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #6ee7b7;
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Mono', monospace;
+    }
+
+    .stat-value.highlight {
+      color: #fbbf24;
+      font-size: 22px;
+    }
+
+    /* ==================== 柱状图 ==================== */
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bar-label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .bar-tag {
+      flex-shrink: 0;
+      width: 62px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .bar-tag-label {
+      display: inline-block;
+      font-size: 10px;
+      padding: 1px 4px;
+      border-radius: 3px;
+      white-space: nowrap;
+      line-height: 1.4;
+    }
+
+    .bar-tag-label.single {
+      background: rgba(59, 130, 246, 0.12);
+      color: #3b82f6;
+    }
+
+    .bar-tag-label.combo {
+      background: rgba(168, 85, 247, 0.12);
+      color: #a855f7;
+    }
+
+    .bar-name {
+      font-size: 11px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 192px;
+      flex-shrink: 0;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 24px;
+      background: var(--bg);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 12px;
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      display: flex;
+      align-items: center;
+      padding-left: 8px;
+    }
+
+    .bar-fill.best {
+      background: linear-gradient(90deg, var(--success), #059669);
+    }
+
+    .bar-fill.normal {
+      background: linear-gradient(90deg, var(--accent), #2563eb);
+    }
+
+    .bar-fill.warning {
+      background: linear-gradient(90deg, var(--warning), #d97706);
+    }
+
+    .bar-fill.danger {
+      background: linear-gradient(90deg, var(--danger), #dc2626);
+    }
+
+    .bar-rate {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .bar-outside-rate {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-dim);
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+
+    /* ==================== 方案卡片列表 ==================== */
+    .plans-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .plans-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .plan-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    .plan-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .plan-item.best-plan {
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(6, 78, 59, 0.2);
+    }
+
+    .plan-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .plan-header:active {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .plan-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .plan-rank {
+      width: 22px;
+      height: 22px;
+      background: var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+
+    .plan-rank.top {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .plan-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .plan-rate {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--success);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Mono', monospace;
+      flex-shrink: 0;
+    }
+
+    .plan-arrow {
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-left: 8px;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .plan-arrow.open {
+      transform: rotate(180deg);
+    }
+
+    /* 展开详情 */
+    .plan-detail {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .plan-detail.open {
+      max-height: 500px;
+    }
+
+    .plan-detail-inner {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .detail-item {
+      background: rgba(51, 65, 85, 0.3);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .detail-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Mono', monospace;
+    }
+
+    .detail-desc {
+      margin-top: 10px;
+      padding: 10px;
+      background: rgba(59, 130, 246, 0.08);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--accent);
+    }
+
+    .detail-desc p {
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    .detail-pros-cons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pro-item, .con-item {
+      font-size: 11px;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      line-height: 1.4;
+    }
+
+    .pro-item {
+      background: rgba(34, 197, 94, 0.1);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.2);
+    }
+
+    .con-item {
+      background: rgba(239, 68, 68, 0.1);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    /* ==================== 风险标签 ==================== */
+    .risk-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .risk-tag {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+
+    .risk-tag.warning {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .risk-tag.danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .risk-tag.info {
+      background: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    /* ==================== 底部 CTA ==================== */
+    .bottom-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(51, 65, 85, 0.5);
+      padding: 12px 16px calc(12px + var(--safe-bottom));
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+      transition: all 0.2s;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.97);
+    }
+
+    .cta-sub {
+      text-align: center;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* ==================== 加载动画 ==================== */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    .loading-spinner {
+      width: 48px;
+      height: 48px;
+      border: 3px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 16px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-text {
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+
+    /* ==================== 空状态 ==================== */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    .empty-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+
+    .empty-text {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* ==================== 分隔线 ==================== */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+      opacity: 0.5;
+    }
+
+    /* ==================== 工具类 ==================== */
+    .text-success { color: var(--success); }
+    .text-warning { color: var(--warning); }
+    .text-danger { color: var(--danger); }
+    .text-accent { color: var(--accent-light); }
+    .text-dim { color: var(--text-dim); }
+    .fw-bold { font-weight: 700; }
+    .mt-8 { margin-top: 8px; }
+    .mt-12 { margin-top: 12px; }
+    .mb-8 { margin-bottom: 8px; }
+    .mb-16 { margin-bottom: 16px; }
+
+    /* ==================== 过渡动画 ==================== */
+    .fade-enter-active, .fade-leave-active {
+      transition: opacity 0.3s ease;
+    }
+    .fade-enter-from, .fade-leave-to {
+      opacity: 0;
+    }
+
+    .slide-enter-active {
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .slide-enter-from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    /* ==================== 升级引导卡片 ==================== */
+    .upgrade-card {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      border: 1px solid rgba(124, 58, 237, 0.4);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      margin-top: 20px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upgrade-card::before {
+      content: '';
+      position: absolute;
+      top: -60%;
+      right: -20%;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(124, 58, 237, 0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .upgrade-card::after {
+      content: '';
+      position: absolute;
+      bottom: -40%;
+      left: -10%;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .upgrade-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .upgrade-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .upgrade-subtitle {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    .upgrade-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .compare-col {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius);
+      padding: 16px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .compare-col.pro {
+      border-color: rgba(124, 58, 237, 0.4);
+      background: rgba(124, 58, 237, 0.08);
+    }
+
+    .compare-col-label {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .compare-col-label.free { color: var(--text-dim); }
+    .compare-col-label.premium { color: #c084fc; }
+
+    .compare-item {
+      font-size: 12px;
+      color: var(--text-dim);
+      padding: 6px 0;
+      line-height: 1.4;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .compare-item .check {
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+
+    .compare-item.locked {
+      opacity: 0.5;
+    }
+
+    .upgrade-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 16px;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all 0.2s;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+      min-height: 48px;
+    }
+
+    .upgrade-cta:active {
+      transform: scale(0.97);
+    }
+
+    /* ==================== 分享按钮 ==================== */
+    .share-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 12px;
+      margin-bottom: 16px;
+      min-height: 44px;
+    }
+
+    .share-btn:active {
+      background: var(--card-hover);
+      transform: scale(0.97);
+    }
+
+    /* ==================== Toast 提示 ==================== */
+    .toast {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: rgba(0, 0, 0, 0.85);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.3s ease;
+      pointer-events: none;
+      text-align: center;
+      max-width: 280px;
+      backdrop-filter: blur(10px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* ==================== 页脚 ==================== */
+    .page-footer {
+      text-align: center;
+      padding: 24px 16px calc(24px + var(--safe-bottom));
+      color: var(--text-muted);
+      font-size: 11px;
+      line-height: 1.8;
+    }
+
+    .page-footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .footer-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--border);
+      margin: 12px auto;
+      opacity: 0.5;
+    }
+
+    /* ==================== 弹窗遮罩 ==================== */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-content {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      max-width: 320px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .modal-close {
+      margin-top: 16px;
+      padding: 10px 24px;
+      background: var(--border);
+      border: none;
+      border-radius: var(--radius);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    .modal-close:active {
+      background: var(--card-hover);
+    }
+
+    /* ==================== 触控优化 ==================== */
+    @media (hover: none) and (pointer: coarse) {
+      .quick-amount-btn,
+      .chip,
+      .calc-btn,
+      .cta-btn,
+      .share-btn,
+      .upgrade-cta,
+      .plan-header {
+        min-height: 44px;
+        touch-action: manipulation;
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        width: 36px;
+        height: 36px;
+      }
+    }
+
+  /* ==================== 组合筹划 H5 样式 ==================== */
+  .combo-section-h5 {
+    background: rgba(139,92,246,0.08);
+    border: 1px solid rgba(139,92,246,0.2);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  .combo-toggle-h5 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .combo-icon-h5 { font-size: 18px; }
+  .combo-label-h5 { font-size: 14px; font-weight: 600; color: var(--text); flex: 1; }
+  .combo-badge-h5 {
+    font-size: 10px;
+    background: rgba(139,92,246,0.2);
+    color: #a78bfa;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .combo-switch-h5 {
+    width: 36px; height: 20px;
+    background: #475569;
+    border-radius: 10px;
+    position: relative;
+    transition: background 0.3s;
+  }
+  .combo-switch-h5.on { background: #8b5cf6; }
+  .combo-switch-dot {
+    width: 16px; height: 16px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px; left: 2px;
+    transition: transform 0.3s;
+  }
+  .combo-switch-h5.on .combo-switch-dot { transform: translateX(16px); }
+  .combo-inputs-h5 {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .combo-input-h5 label {
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 2px;
+    display: block;
+  }
+  .combo-input-h5 input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid rgba(139,92,246,0.2);
+    border-radius: 8px;
+    font-size: 13px;
+    background: rgba(255,255,255,0.05);
+    color: var(--text);
+  }
+  .combo-error-h5 {
+    font-size: 11px;
+    color: #f87171;
+    padding: 6px;
+    background: rgba(239,68,68,0.1);
+    border-radius: 6px;
+  }
+  .combo-results-h5 {
+    margin-top: 16px;
+  }
+  .combo-card-h5 {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid #8b5cf6;
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+  .combo-card-header-h5 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .combo-type-tag-h5 {
+    font-size: 10px;
+    background: rgba(139,92,246,0.2);
+    color: #a78bfa;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .combo-name-h5 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .combo-metrics-h5 {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .combo-metric-h5 {
+    flex: 1;
+    text-align: center;
+  }
+  .combo-metric-val {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .combo-metric-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .combo-steps-h5 {
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+  }
+  .combo-step-h5 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-dim);
+    padding: 4px 0;
+  }
+  .step-dot-h5 {
+    width: 18px; height: 18px;
+    background: #8b5cf6;
+    color: white;
+    border-radius: 50%;
+    font-size: 9px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .combo-risk-h5 {
+    margin-top: 8px;
+    padding: 6px 10px;
+    background: rgba(239,68,68,0.1);
+    border: 1px solid rgba(239,68,68,0.2);
+    border-radius: 6px;
+    font-size: 11px;
+    color: #f87171;
+  }
+  .combo-more-h5 {
+    text-align: center;
+    padding: 16px;
+    background: rgba(139,92,246,0.05);
+    border: 1px dashed rgba(139,92,246,0.3);
+    border-radius: 12px;
+    margin-top: 8px;
+  }
+  .combo-more-h5 p {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin: 4px 0;
+  }
+  .upgrade-mini-btn {
+    margin-top: 10px;
+    padding: 8px 20px;
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== Header ==================== -->
+    <header class="header">
+      <span class="header-logo">💰 分红节税测算</span>
+      <span class="header-tag">免费测算</span>
+    </header>
+
+    <!-- ==================== 主容器 ==================== -->
+    <main class="main-container">
+      <!-- 输入区 -->
+      <div class="input-card">
+        <div class="section-title">
+          <span class="icon">📊</span>
+          <span>基础信息</span>
+        </div>
+
+        <!-- 税前利润输入 -->
+        <div class="profit-input-group">
+          <div class="profit-input-label">
+            <span>税前利润</span>
+            <span style="font-size: 11px; color: var(--text-muted);">年度应纳税所得额</span>
+          </div>
+          <div class="profit-input-wrapper">
+            <span class="currency-symbol">¥</span>
+            <input
+              class="profit-input"
+              type="text"
+              inputmode="numeric"
+              placeholder="输入税前利润"
+              :value="profitDisplay"
+              @input="onProfitInput($event)"
+              @focus="inputFocused = true"
+              @blur="inputFocused = false"
+            >
+            <span class="profit-unit">元</span>
+          </div>
+          <div class="quick-amounts">
+            <button class="quick-amount-btn" v-for="amt in quickAmounts" :key="amt" @click="setProfit(amt)">
+              {{ formatWan(amt) }}
+            </button>
+          </div>
+        </div>
+
+        <!-- 企业类型 -->
+        <div class="chip-group">
+          <div class="chip-label">企业类型</div>
+          <div class="chips">
+            <div
+              class="chip"
+              :class="{ active: enterpriseType === 'normal' }"
+              @click="enterpriseType = 'normal'"
+            >
+              <span class="chip-icon">🏢</span>
+              <span class="chip-text">一般企业</span>
+            </div>
+            <div
+              class="chip"
+              :class="{ active: enterpriseType === 'small' }"
+              @click="enterpriseType = 'small'"
+            >
+              <span class="chip-icon">🏪</span>
+              <span class="chip-text">小微企业</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 股东类型 -->
+        <div class="chip-group">
+          <div class="chip-label">股东类型</div>
+          <div class="chips">
+            <div
+              class="chip"
+              :class="{ active: shareholderType === 'natural' }"
+              @click="shareholderType = 'natural'"
+            >
+              <span class="chip-icon">👤</span>
+              <span class="chip-text">自然人股东</span>
+            </div>
+            <div
+              class="chip"
+              :class="{ active: shareholderType === 'corporate' }"
+              @click="shareholderType = 'corporate'"
+            >
+              <span class="chip-icon">🏛️</span>
+              <span class="chip-text">企业法人</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 持股比例滑块 -->
+        <div class="slider-group">
+          <div class="slider-header">
+            <span class="slider-label">持股比例</span>
+            <span class="slider-value">{{ (ratio * 100).toFixed(0) }}%</span>
+          </div>
+          <div class="slider-track">
+            <input
+              type="range"
+              min="1"
+              max="100"
+              :value="ratio * 100"
+              @input="ratio = parseInt($event.target.value) / 100"
+            >
+          </div>
+        </div>
+
+        <!-- 组合筹划开关（H5免费版展示前3套） -->
+        <div class="combo-section-h5" v-if="profit > 0">
+          <div class="combo-toggle-h5" @click="enableCombination = !enableCombination">
+            <span class="combo-icon-h5">🔗</span>
+            <span class="combo-label-h5">多路径组合叠加</span>
+            <span class="combo-badge-h5">{{ enableCombination ? '已开启' : '开启' }}</span>
+            <span class="combo-switch-h5" :class="{ on: enableCombination }">
+              <span class="combo-switch-dot"></span>
+            </span>
+          </div>
+          <div v-if="enableCombination" class="combo-inputs-h5">
+            <div class="combo-input-h5">
+              <label>薪酬抵扣额度</label>
+              <input type="number" v-model.number="comboInputs.salaryDeduction" placeholder="0" @input="validateComboInputs()" />
+            </div>
+            <div class="combo-input-h5">
+              <label>合规费用抵扣</label>
+              <input type="number" v-model.number="comboInputs.expenseDeduction" placeholder="0" @input="validateComboInputs()" />
+            </div>
+            <div class="combo-input-h5">
+              <label>外包业务金额</label>
+              <input type="number" v-model.number="comboInputs.outsourcingAmount" placeholder="0" @input="validateComboInputs()" />
+            </div>
+            <div v-if="comboValidationError" class="combo-error-h5">{{ comboValidationError }}</div>
+          </div>
+        </div>
+
+        <!-- 测算按钮 -->
+        <button class="calc-btn" @click="runCalculation" :disabled="!profit || profit <= 0">
+          <span class="lightning">⚡</span>
+          <span>一键测算</span>
+        </button>
+      </div>
+
+      <!-- ==================== 结果区 ==================== -->
+      <div class="results-section" :class="{ show: showResults }">
+        <!-- 摘要卡片 -->
+        <div class="summary-card" v-if="calcResult">
+          <div class="summary-header">
+            <span class="summary-badge">🏆 最优方案</span>
+          </div>
+          <div class="summary-title">推荐路径</div>
+          <div class="summary-best-name">{{ bestPlan?.name || '-' }}</div>
+
+          <div class="summary-stats">
+            <div class="stat-item">
+              <div class="stat-label">综合税率</div>
+              <div class="stat-value">{{ bestPlan ? fmtPct(bestPlan.effectiveRate) : '-' }}</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">到手金额</div>
+              <div class="stat-value">{{ bestPlan ? fmtMoney(bestPlan.afterTaxAmount) : '-' }}</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">节税金额</div>
+              <div class="stat-value highlight">{{ calcResult ? fmtMoney(calcResult.optimization.taxSaving) : '-' }}</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">适用路径</div>
+              <div class="stat-value">{{ calcResult?.summary?.applicablePaths || 0 }}/{{ calcResult?.summary?.totalPaths || 8 }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 路径对比柱状图 -->
+        <div class="chart-card" v-if="topPaths.length > 0">
+          <div class="chart-title">📊 路径税负对比</div>
+          <div class="bar-chart">
+            <div class="bar-item" v-for="(path, idx) in topPaths" :key="path.code">
+              <div class="bar-label">
+                  <span class="bar-tag" v-html="getTypeTag(path)"></span>
+                  <span class="bar-name" :title="path.name">{{ path.name }}</span>
+                </div>
+              <div class="bar-track">
+                <div
+                  class="bar-fill"
+                  :class="barClass(path, idx)"
+                  :style="{ width: barWidth(path.effectiveRate) }"
+                >
+                  <span class="bar-rate" v-if="parseFloat(barWidth(path.effectiveRate)) > 25">{{ fmtPct(path.effectiveRate) }}</span>
+                </div>
+              </div>
+              <span class="bar-outside-rate" v-if="parseFloat(barWidth(path.effectiveRate)) <= 25">{{ fmtPct(path.effectiveRate) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 方案卡片列表 -->
+        <div class="plans-card" v-if="topPaths.length > 0">
+          <div class="plans-title">📋 全部适用方案 ({{ topPaths.length }})</div>
+
+          <div
+            class="plan-item"
+            :class="{ 'best-plan': path.isBest || path.isRecommended }"
+            v-for="(path, idx) in topPaths"
+            :key="path.code"
+          >
+            <div class="plan-header" @click="togglePlan(idx)">
+              <div class="plan-name-row">
+                <span class="plan-rank" :class="{ top: idx === 0 }">{{ idx + 1 }}</span>
+                <span class="plan-name">{{ path.name }}</span>
+              </div>
+              <span class="plan-rate">{{ fmtPct(path.effectiveRate) }}</span>
+              <span class="plan-arrow" :class="{ open: expandedPlan === idx }">▼</span>
+            </div>
+
+            <div class="plan-detail" :class="{ open: expandedPlan === idx }">
+              <div class="plan-detail-inner">
+                <div class="detail-grid">
+                  <div class="detail-item">
+                    <div class="detail-label">企业所得税</div>
+                    <div class="detail-value">{{ fmtMoney(path.corpTax) }}</div>
+                  </div>
+                  <div class="detail-item">
+                    <div class="detail-label">个人所得税</div>
+                    <div class="detail-value">{{ fmtMoney(path.personalTax) }}</div>
+                  </div>
+                  <div class="detail-item">
+                    <div class="detail-label">总税负</div>
+                    <div class="detail-value">{{ fmtMoney(path.totalTax) }}</div>
+                  </div>
+                  <div class="detail-item">
+                    <div class="detail-label">到手金额</div>
+                    <div class="detail-value text-success">{{ fmtMoney(path.afterTaxAmount) }}</div>
+                  </div>
+                </div>
+
+                <div class="detail-pros-cons" v-if="path.pros || path.cons">
+                  <div class="pro-item" v-if="path.pros">✅ {{ path.pros }}</div>
+                  <div class="con-item" v-if="path.cons">⚠️ {{ path.cons }}</div>
+                </div>
+
+                <div class="risk-tags" v-if="path.risks && path.risks.length">
+                  <span
+                    class="risk-tag"
+                    :class="risk.level"
+                    v-for="(risk, ridx) in path.risks.slice(0, 3)"
+                    :key="ridx"
+                  >{{ risk.msg.length > 20 ? risk.msg.slice(0, 20) + '...' : risk.msg }}</span>
+                </div>
+
+                <div class="detail-desc" v-if="path.policyRef">
+                  <p>📖 {{ path.policyRef }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 分享按钮 -->
+        <button class="share-btn" @click="shareResult" v-if="calcResult">
+          <span>📋</span>
+          <span>复制测算摘要分享给朋友</span>
+        </button>
+
+        <!-- 升级引导卡片 -->
+        <div class="upgrade-card" v-if="calcResult">
+          <div class="upgrade-header">
+            <div>
+              <div class="upgrade-title">🚀 解锁完整版功能</div>
+              <div class="upgrade-subtitle">专业财税筹划，从桌面版开始</div>
+            </div>
+          </div>
+          <div class="upgrade-compare">
+            <div class="compare-col">
+              <div class="compare-col-label free">📱 H5 免费版</div>
+              <div class="compare-item">
+                <span class="check">✅</span>
+                <span>基础测算</span>
+              </div>
+              <div class="compare-item">
+                <span class="check">✅</span>
+                <span>在线使用</span>
+              </div>
+              <div class="compare-item">
+                <span class="check">✅</span>
+                <span>单次测算</span>
+              </div>
+              <div class="compare-item locked">
+                <span class="check">—</span>
+                <span>报告导出</span>
+              </div>
+              <div class="compare-item locked">
+                <span class="check">—</span>
+                <span>激活码授权</span>
+              </div>
+            </div>
+            <div class="compare-col pro">
+              <div class="compare-col-label premium">💎 桌面完整版</div>
+              <div class="compare-item">
+                <span class="check">✅</span>
+                <span>8大路径全量测算</span>
+              </div>
+              <div class="compare-item">
+                <span class="check">✅</span>
+                <span>离线 + 本地存储</span>
+              </div>
+              <div class="compare-item">
+                <span class="check">✅</span>
+                <span>多企业档案管理</span>
+              </div>
+              <div class="compare-item">
+                <span class="check">✅</span>
+                <span>PDF/Excel 报告</span>
+              </div>
+              <div class="compare-item">
+                <span class="check">✅</span>
+                <span>永久激活码授权</span>
+              </div>
+            </div>
+          </div>
+          <button class="upgrade-cta" @click="showUpgradeModal = true">
+            <span>🎯</span>
+            <span>获取桌面版 →</span>
+          </button>
+        </div>
+
+        <!-- 免责声明 -->
+        <!-- 组合方案结果（H5免费版前3套） -->
+        <div v-if="comboResults.length > 0" class="combo-results-h5">
+          <div class="chart-title">🔗 组合筹划方案 <span style="font-size:11px;color:var(--text-muted);">(展示前3套)</span></div>
+          <div v-for="(r, idx) in comboResults" :key="'combo-'+idx" class="combo-card-h5">
+            <div class="combo-card-header-h5">
+              <span class="combo-type-tag-h5">组合</span>
+              <span class="combo-name-h5">{{ r.name }}</span>
+            </div>
+            <div class="combo-metrics-h5">
+              <div class="combo-metric-h5">
+                <div class="combo-metric-val">{{ fmtPct(r.effectiveRate) }}</div>
+                <div class="combo-metric-label">综合税率</div>
+              </div>
+              <div class="combo-metric-h5">
+                <div class="combo-metric-val">{{ fmtMoney(r.totalTax) }}</div>
+                <div class="combo-metric-label">总税额</div>
+              </div>
+              <div class="combo-metric-h5">
+                <div class="combo-metric-val highlight">{{ fmtMoney(r.afterTaxAmount) }}</div>
+                <div class="combo-metric-label">到手金额</div>
+              </div>
+            </div>
+            <div v-if="r.steps && r.steps.length" class="combo-steps-h5">
+              <div v-for="(step, si) in r.steps" :key="si" class="combo-step-h5">
+                <span class="step-dot-h5">{{ si+1 }}</span>
+                <span>{{ step.stepName }}</span>
+                <span style="margin-left:auto;color:var(--accent-light);">{{ fmtMoney(step.taxAmount) }}</span>
+              </div>
+            </div>
+            <div v-if="r.riskLevel >= 4" class="combo-risk-h5">⛔ 此组合风险较高，建议咨询税务师</div>
+          </div>
+          <div v-if="hasMoreCombos" class="combo-more-h5">
+            <p>📱 H5免费版仅展示前3套组合方案</p>
+            <p>桌面完整版支持全部6套组合方案 + 分步扣减明细</p>
+            <button class="upgrade-mini-btn" @click="showUpgradeModal = true">查看完整6套方案 →</button>
+          </div>
+        </div>
+
+        <div class="empty-state" style="padding: 20px;" v-if="calcResult">
+          <p class="empty-text text-dim" style="font-size: 11px;">
+            ⚖️ {{ calcResult.disclaimer || '本测算结果仅供财税筹划参考，不构成税务执法依据。' }}
+          </p>
+        </div>
+      </div>
+
+      <!-- 空状态（未测算时） -->
+      <div class="empty-state" v-if="!showResults">
+        <div class="empty-icon">💡</div>
+        <p class="empty-text">输入企业利润信息<br>一键测算8大合规分红路径<br>找到最优节税方案</p>
+      </div>
+    </main>
+
+    <!-- ==================== 页脚 ==================== -->
+    <footer class="page-footer" v-if="showResults">
+      <div class="footer-divider"></div>
+      <div>© 2026 TaxPlanner · 企业利润分红节税测算系统</div>
+      <div style="margin-top: 4px;">本工具所有测算结果仅供参考，不构成税务执法依据</div>
+      <div style="margin-top: 4px;">数据计算均在本地完成，不上传服务器</div>
+      <div style="margin-top: 4px;">政策依据：2026年度现行税法</div>
+    </footer>
+
+    <!-- ==================== Toast 提示 ==================== -->
+    <div class="toast" :class="{ show: showToast }">{{ toastMessage }}</div>
+
+    <!-- ==================== 升级弹窗 ==================== -->
+    <div class="modal-overlay" v-if="showUpgradeModal" @click.self="showUpgradeModal = false">
+      <div class="modal-content">
+        <div class="modal-title">🎯 获取桌面完整版</div>
+        <div style="color: var(--text-dim); font-size: 13px; line-height: 1.8; margin-bottom: 16px;">
+          <div>💻 支持 Windows / macOS</div>
+          <div>📊 PDF + Excel 专业报告导出</div>
+          <div>🏢 多企业档案管理</div>
+          <div>🔒 激活码永久授权</div>
+          <div>📴 完全离线运行</div>
+        </div>
+        <div style="color: var(--text-dim); font-size: 13px; margin-bottom: 8px;">
+          联系获取内测版本：
+        </div>
+        <div style="color: var(--accent-light); font-size: 14px; font-weight: 600; word-break: break-all;">
+          📧 taxplanner@example.com
+        </div>
+        <button class="modal-close" @click="showUpgradeModal = false">我知道了</button>
+      </div>
+    </div>
+
+    <!-- ==================== 底部 CTA ==================== -->
+    <div class="bottom-cta">
+      <a class="cta-btn" href="#" @click.prevent="onDownload">
+        <span>📥</span>
+        <span>下载桌面版获取完整报告</span>
+      </a>
+      <div class="cta-sub">v1.0 H5 免费版 · 完整功能请下载使用桌面版</div>
+    </div>
+
+    <!-- ==================== 加载动画 ==================== -->
+    <div class="loading-overlay" v-if="loading">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">正在测算 8 大路径...</div>
+    </div>
+  </div>
+
+  <script>
+    const { createApp, ref, computed, reactive, nextTick, watch } = Vue;
+
+    createApp({
+      setup() {
+        // ==================== 输入状态 ====================
+        const profit = ref(1000000);           // 税前利润（元）
+        const enterpriseType = ref('normal');   // 'normal' | 'small'
+        const shareholderType = ref('natural'); // 'natural' | 'corporate'
+        const ratio = ref(1);                   // 持股比例 0.01-1.00
+        const inputFocused = ref(false);
+
+        // ==================== 结果状态 ====================
+        const showResults = ref(false);
+        const calcResult = ref(null);
+        const expandedPlan = ref(-1);
+        const loading = ref(false);
+
+        // ==================== UI 状态 ====================
+        const showToast = ref(false);
+        const toastMessage = ref('');
+        const showUpgradeModal = ref(false);
+
+        // ==================== 组合筹划（H5免费版仅展示前3套） ====================
+        const enableCombination = ref(false);
+        const comboInputs = reactive({
+          salaryDeduction: 0,
+          expenseDeduction: 0,
+          outsourcingAmount: 0
+        });
+        const comboValidationError = ref('');
+
+        function validateComboInputs() {
+          const total = (comboInputs.salaryDeduction || 0) + (comboInputs.expenseDeduction || 0) + (comboInputs.outsourcingAmount || 0);
+          if (total > (profit.value || 0) && profit.value > 0) {
+            comboValidationError.value = '三项抵扣总额超过税前利润，请调整';
+          } else {
+            comboValidationError.value = '';
+          }
+        }
+
+        /** 组合方案结果（仅展示前3套，完整6套请桌面版） */
+        const comboResults = computed(() => {
+          if (!calcResult.value || !enableCombination.value) return [];
+          return calcResult.value.results
+            .filter(r => r.type === 'combination')
+            .slice(0, 3); // H5免费版仅展示前3套
+        });
+
+        const hasMoreCombos = computed(() => {
+          if (!calcResult.value || !enableCombination.value) return false;
+          return calcResult.value.results.filter(r => r.type === 'combination').length > 3;
+        });
+
+        // ==================== 快捷金额 ====================
+        const quickAmounts = [100000, 500000, 1000000, 3000000, 5000000, 10000000];
+
+        // ==================== 利润输入格式化 ====================
+        const profitDisplay = computed(() => {
+          if (!profit.value) return '';
+          return profit.value.toLocaleString('zh-CN');
+        });
+
+        function onProfitInput(event) {
+          const raw = event.target.value.replace(/[^\d]/g, '');
+          profit.value = parseInt(raw) || 0;
+        }
+
+        function setProfit(amount) {
+          profit.value = amount;
+        }
+
+        // ==================== 利润变化自动推导企业类型 ====================
+        // 使用默认 flush: 'post'，确保在 DOM 更新后执行，避免输入值被覆盖跳回
+        watch(profit, (newVal) => {
+          const p = parseFloat(newVal) || 0;
+          if (p > 0 && p <= 3000000) {
+            enterpriseType.value = 'small';
+          } else if (p > 3000000) {
+            enterpriseType.value = 'normal';
+          }
+        }); // 默认 flush: 'post'
+
+        // ==================== 计算属性 ====================
+        const corpTaxRate = computed(() => {
+          return enterpriseType.value === 'small' ? 0.05 : 0.25;
+        });
+
+        /** 最优方案 */
+        const bestPlan = computed(() => {
+          if (!calcResult.value) return null;
+          const applicable = calcResult.value.results.filter(r => r.applicable !== false);
+          if (applicable.length === 0) return null;
+          // 找税率最低的
+          return applicable.reduce((best, curr) => {
+            return curr.effectiveRate < best.effectiveRate ? curr : best;
+          });
+        });
+
+        /** 展示前5条路径（按综合评分排序） */
+        const topPaths = computed(() => {
+          if (!calcResult.value) return [];
+          return calcResult.value.results
+            .filter(r => r.applicable !== false)
+            .slice(0, 8); // 最多展示8条，但UI重点突出前5条
+        });
+
+        // ==================== 测算方法 ====================
+        function runCalculation() {
+          if (!profit.value || profit.value <= 0) return;
+
+          loading.value = true;
+          showResults.value = false;
+          expandedPlan.value = -1;
+
+          // 延迟执行，展示加载动画
+          setTimeout(() => {
+            try {
+              const enterprise = {
+                profit: profit.value,
+                isSmallProfit: enterpriseType.value === 'small',
+                corpTaxRate: corpTaxRate.value,
+                distributableProfit: 0,
+                deductibleExpenses: 0
+              };
+
+              const shareholder = {
+                type: shareholderType.value,
+                ratio: ratio.value,
+                holdingMonths: 24,
+                specialDeductions: 24000,
+                isEmployed: true
+              };
+
+              const options = {
+                enableCombination: enableCombination.value,
+                comboInputs: enableCombination.value ? {
+                  salaryDeduction: parseFloat(comboInputs.salaryDeduction) || 0,
+                  expenseDeduction: parseFloat(comboInputs.expenseDeduction) || 0,
+                  outsourcingAmount: parseFloat(comboInputs.outsourcingAmount) || 0
+                } : null
+              };
+              calcResult.value = TaxEngine.calculate(enterprise, shareholder, undefined, options);
+              showResults.value = true;
+            } catch (e) {
+              console.error('测算出错:', e);
+              alert('测算出错：' + e.message);
+            } finally {
+              loading.value = false;
+            }
+          }, 500);
+        }
+
+        // ==================== UI 辅助方法 ====================
+        function togglePlan(idx) {
+          expandedPlan.value = expandedPlan.value === idx ? -1 : idx;
+        }
+
+        /** 格式化金额（万元/元） */
+        function fmtMoney(amount) {
+          if (amount === undefined || amount === null) return '-';
+          if (Math.abs(amount) >= 10000) {
+            return (amount / 10000).toFixed(2) + '万';
+          }
+          return amount.toFixed(0) + '元';
+        }
+
+        /** 格式化百分比 */
+        function fmtPct(rate) {
+          return (rate * 100).toFixed(2) + '%';
+        }
+
+        /** 万元简写 */
+        function formatWan(amount) {
+          if (amount >= 10000000) return (amount / 10000000) + '千万';
+          if (amount >= 10000) return (amount / 10000) + '万';
+          return amount.toLocaleString();
+        }
+
+        /** 柱状图宽度 */
+        function barWidth(rate) {
+          // 最大税率 50%，映射到 100% 宽度
+          const maxRate = 0.5;
+          const width = Math.max(8, Math.min(100, (rate / maxRate) * 100));
+          return width + '%';
+        }
+
+        /** 柱状图颜色分类 */
+        function barClass(path, idx) {
+          if (idx === 0) return 'best';
+          if (path.effectiveRate > 0.35) return 'danger';
+          if (path.effectiveRate > 0.25) return 'warning';
+          return 'normal';
+        }
+
+        /** 方案名缩短 */
+        function shortName(name) {
+          if (name.length <= 6) return name;
+          // 取关键部分
+          const shortMap = {
+            '自然人直接分红': '直接分红',
+            '薪酬+年终奖拆分': '薪酬拆分',
+            '法人股东控股免税分红': '法人免税',
+            '经营所得转化（个体/个独）': '个体转化',
+            '合规费用抵扣': '费用抵扣',
+            '小微企业优惠叠加': '小微优惠',
+            '合伙企业多层架构': '合伙架构',
+            '股东合规借款': '合规借款'
+          };
+          return shortMap[name] || name.slice(0, 6);
+        }
+
+        /** 获取方案类型标签 */
+        function getTypeTag(r) {
+          if (r.type === 'combination') {
+            return '<span class="bar-tag-label combo">组合方案</span>';
+          }
+          return '<span class="bar-tag-label single">单路径</span>';
+        }
+
+        /** 下载按钮事件 */
+        function onDownload() {
+          showUpgradeModal.value = true;
+        }
+
+        /** 显示 Toast 提示 */
+        let toastTimer = null;
+        function showTip(msg, duration) {
+          duration = duration || 2000;
+          toastMessage.value = msg;
+          showToast.value = true;
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            showToast.value = false;
+          }, duration);
+        }
+
+        /** 复制测算摘要到剪贴板 */
+        async function shareResult() {
+          if (!calcResult.value || !bestPlan.value) return;
+
+          const bp = bestPlan.value;
+          const summary = calcResult.value.summary;
+          const opt = calcResult.value.optimization;
+
+          const text = [
+            '💰 企业分红节税测算结果',
+            '━━━━━━━━━━━━━━',
+            `📊 税前利润：${fmtMoney(summary.profit)}`,
+            `🏷️ 企业类型：${summary.isSmallProfit ? '小微企业' : '一般企业'}`,
+            `👤 股东类型：${summary.shareholderType === 'natural' ? '自然人' : '法人'}`,
+            `📈 持股比例：${(summary.ratio * 100).toFixed(0)}%`,
+            '',
+            '🏆 最优方案：' + bp.name,
+            `📉 综合税率：${fmtPct(bp.effectiveRate)}`,
+            `💵 到手金额：${fmtMoney(bp.afterTaxAmount)}`,
+            `💎 节税金额：${fmtMoney(opt.taxSaving)}`,
+            `📋 适用路径：${summary.applicablePaths}/${summary.totalPaths}`,
+            '',
+            '—— 来自「分红节税测算」H5版',
+            '输入你的利润，一键测算8大合规路径 👉'
+          ].join('\n');
+
+          try {
+            await navigator.clipboard.writeText(text);
+            showTip('✅ 已复制，快去分享给朋友吧');
+          } catch (e) {
+            // Fallback: 创建 textarea 复制
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.cssText = 'position:fixed;left:-9999px;top:-9999px;';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+              showTip('✅ 已复制，快去分享给朋友吧');
+            } catch (e2) {
+              showTip('⚠️ 复制失败，请手动长按选择复制');
+            }
+            document.body.removeChild(ta);
+          }
+        }
+
+        return {
+          profit,
+          profitDisplay,
+          enterpriseType,
+          shareholderType,
+          ratio,
+          inputFocused,
+          showResults,
+          calcResult,
+          expandedPlan,
+          loading,
+          quickAmounts,
+          corpTaxRate,
+          bestPlan,
+          topPaths,
+          showToast,
+          toastMessage,
+          showUpgradeModal,
+          enableCombination,
+          comboInputs,
+          comboValidationError,
+          validateComboInputs,
+          comboResults,
+          hasMoreCombos,
+          onProfitInput,
+          setProfit,
+          runCalculation,
+          togglePlan,
+          fmtMoney,
+          fmtPct,
+          formatWan,
+          barWidth,
+          barClass,
+          shortName,
+          getTypeTag,
+          onDownload,
+          shareResult
+        };
+      }
+    }).mount('#app');
+
+    // ==================== Service Worker 注册 ====================
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js')
+          .then(function(reg) {
+            console.log('[App] SW 注册成功, scope:', reg.scope);
+
+            // 检测更新
+            reg.addEventListener('updatefound', function() {
+              var newWorker = reg.installing;
+              newWorker.addEventListener('statechange', function() {
+                if (newWorker.state === 'activated') {
+                  console.log('[App] 新版本已激活，刷新页面以使用更新');
+                  // 可选：提示用户刷新
+                  if (confirm('检测到新版本，是否刷新页面？')) {
+                    window.location.reload();
+                  }
+                }
+              });
+            });
+          })
+          .catch(function(err) {
+            console.warn('[App] SW 注册失败:', err);
+          });
+      });
+    }
+  </script>
+</body>
+</html>
